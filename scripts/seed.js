@@ -32,11 +32,12 @@ const ProductSchema = new mongoose.Schema({
 const Category = mongoose.models.Category || mongoose.model('Category', CategorySchema);
 const Product = mongoose.models.Product || mongoose.model('Product', ProductSchema);
 
-const MONGODB_URI = "mongodb+srv://admin_ecommerce:Maulik%401010%24@cluster0.xrs49gf.mongodb.net/aura_fashion?retryWrites=true&w=majority&appName=Cluster0";
+const MONGODB_URI = process.env.MONGODB_URI;
 
 async function seed() {
-    if (MONGODB_URI.includes('<db_password>')) {
-        console.error("ERROR: Please replace <db_password> in the script or .env.local first!");
+    if (!MONGODB_URI) {
+        console.error("ERROR: MONGODB_URI is not defined in environment variables!");
+        console.error("Please run the script like: node --env-file=.env.local scripts/seed.js");
         process.exit(1);
     }
 
