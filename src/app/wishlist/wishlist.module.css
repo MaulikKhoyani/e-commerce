@@ -1,0 +1,60 @@
+.header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.header h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+.empty {
+    text-align: center;
+    padding: 6rem 0;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.emptyIcon {
+    color: var(--accent);
+    margin-bottom: 2rem;
+    opacity: 0.3;
+}
+
+.empty h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.empty p {
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 2.25rem;
+    }
+}

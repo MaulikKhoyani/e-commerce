@@ -1,0 +1,320 @@
+.container {
+    padding: 120px 20px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-main);
+}
+
+.orderCard {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.orderHeader {
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.orderMeta {
+    display: flex;
+    gap: 2rem;
+}
+
+.metaItem label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.metaItem span {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.orderStatus {
+    padding: 1.5rem;
+}
+
+.statusText {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+/* Progress Bar */
+.progressContainer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding: 0 10px;
+}
+
+.progressBar {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    height: 4px;
+    background: #e2e8f0;
+    width: 100%;
+    z-index: 1;
+}
+
+.progressFill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #22c55e;
+    transition: width 0.5s ease;
+}
+
+.step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 80px;
+}
+
+.dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.stepActive .dot {
+    border-color: #22c55e;
+    background: #22c55e;
+}
+
+.stepPending .dot {
+    border-color: #e2e8f0;
+}
+
+.stepName {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.stepActive .stepName {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.orderItems {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.itemImg {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.itemInfo h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.itemInfo p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.emptyState {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.emptyState h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.shopBtn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--text-main);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 1.5rem;
+}
+
+/* Modal Styles */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+    padding: 20px;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.modalHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.modalHeader button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.modalBody {
+    padding: 1.5rem;
+}
+
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.select,
+.input,
+.textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.select:focus,
+.input:focus,
+.textarea:focus {
+    border-color: var(--accent);
+}
+
+.stars {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--text-main);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.submitBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.successMessage {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.successIcon {
+    margin-bottom: 1.5rem;
+}
+
+.successMessage h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+}
+
+.successMessage p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) {
+    .orderMeta {
+        gap: 1rem;
+    }
+
+    .metaItem label {
+        font-size: 0.7rem;
+    }
+
+    .metaItem span {
+        font-size: 0.8rem;
+    }
+
+    .stepName {
+        font-size: 0.65rem;
+    }
+}

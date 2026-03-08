@@ -1,0 +1,141 @@
+.footer {
+    background: var(--bg-surface);
+    padding-top: 5rem;
+    border-top: 1px solid var(--border);
+}
+
+.footerGrid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    padding-bottom: 4rem;
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.logo span {
+    color: var(--accent);
+    font-weight: 300;
+}
+
+.description {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.social {
+    display: flex;
+    gap: 1rem;
+}
+
+.social button {
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+.social button:hover {
+    color: var(--accent);
+}
+
+.links h3,
+.contact h3,
+.newsletter h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-sans);
+}
+
+.links ul,
+.contact ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.links a:hover {
+    color: var(--accent);
+    padding-left: 4px;
+}
+
+.contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.newsletter p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.subscribeForm {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.subscribeForm input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+}
+
+.subscribeForm button {
+    background: var(--text-main);
+    color: white;
+    padding: 0 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.subscribeForm button:hover {
+    background: var(--accent);
+}
+
+.bottom {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+    .footerGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .footerGrid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .social,
+    .subscribeForm {
+        justify-content: center;
+    }
+
+    .contact li {
+        justify-content: center;
+    }
+}

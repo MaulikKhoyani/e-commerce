@@ -1,0 +1,270 @@
+.productLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-bottom: 6rem;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.imageWrapper {
+    aspect-ratio: 3/4;
+    background: var(--bg-surface);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.imageWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+}
+
+.category {
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--text-main);
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+}
+
+.description {
+    margin-bottom: 2.5rem;
+}
+
+.description h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.description p {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.optionGroup {
+    margin-bottom: 2rem;
+}
+
+.optionGroup label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.options {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.optionBtn {
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.optionBtn:hover {
+    border-color: var(--text-main);
+}
+
+.optionActive {
+    border-color: var(--accent) !important;
+    background: #fff5f7;
+    color: var(--accent);
+}
+
+.errorText {
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.purchaseFlow {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.purchaseActions {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.quantity button {
+    padding: 10px 15px;
+}
+
+.quantity span {
+    padding: 0 10px;
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.addBtn {
+    flex: 1;
+    background: var(--text-main);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.addBtn:hover {
+    background: var(--accent);
+}
+
+.added {
+    background: var(--success);
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+
+.benefitItem {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.benefitItem::before {
+    content: "✓";
+    color: var(--success);
+    font-weight: 900;
+}
+
+.related h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.relatedGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+@media (max-width: 992px) {
+    .productLayout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .relatedGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+
+    .gallery,
+    .relatedGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .title {
+        font-size: 2.25rem;
+    }
+
+    .purchaseActions {
+        flex-direction: column;
+    }
+}
+
+.wishlistBtn {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: white;
+    color: var(--text-muted);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.wishlistBtn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff5f7;
+}
+
+.wishlistActive {
+    background: #fff5f7;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.wishlistActive svg {
+    animation: heartBeat 0.3s ease-in-out;
+}
+
+@keyframes heartBeat {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

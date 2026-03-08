@@ -1,0 +1,742 @@
+.adminLayout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f3f4f6;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: #1f2937;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.logo {
+    padding: 2rem 1.5rem;
+    border-bottom: 1px solid #374151;
+}
+
+.logo h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+}
+
+.logo span {
+    color: var(--accent);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    margin-left: 2px;
+}
+
+.nav {
+    flex: 1;
+    padding: 1rem 0;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.5rem;
+    color: #9ca3af;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.navItem:hover {
+    background-color: #374151;
+    color: white;
+}
+
+.navItem.active {
+    background-color: #374151;
+    color: white;
+    border-left: 3px solid var(--accent, #10b981);
+}
+
+.navItem span {
+    font-size: 0.95rem;
+}
+
+.footer {
+    padding: 1.5rem;
+    border-top: 1px solid #374151;
+}
+
+.logoutBtn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #ef4444;
+    width: 100%;
+}
+
+.mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 1.25rem;
+    color: #111827;
+}
+
+.userProfile {
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.pageContent {
+    padding: 2rem;
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .logo h2,
+    .navItem span,
+    .logoutBtn span {
+        display: none;
+    }
+
+    .navItem,
+    .logo,
+    .footer {
+        justify-content: center;
+        padding: 1rem;
+    }
+}
+
+/* Dashboard Content Styles */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.statCard {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.statIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.statInfo h3 {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+    color: #111827;
+}
+
+.statInfo p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.recentActivity {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.recentActivity h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #111827;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    color: #6b7280;
+    font-weight: 500;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+.statusPending,
+.statusShipped,
+.statusDelivered {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.statusPending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.statusShipped {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.statusDelivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Category Management Styles */
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.addBtn {
+    background: #111827;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.addBtn:hover {
+    background: #374151;
+}
+
+.catThumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.catThumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder {
+    width: 100%;
+    height: 100%;
+    background: #e5e7eb;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.editBtn,
+.deleteBtn {
+    padding: 6px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.editBtn:hover {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.deleteBtn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* Modal Styles */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.largeModal {
+    max-width: 700px;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.formGroup label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.formGroup input,
+.formGroup textarea,
+.formGroup select {
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.formDivider {
+    grid-column: span 2;
+    position: relative;
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.formDivider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+.formDivider span {
+    position: relative;
+    background: white;
+    padding: 0 1rem;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.formCheckbox {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.submitBtn {
+    background: #111827;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 6px;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+.submitBtn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.prodInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.badgeFeatured,
+.badgeStandard {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.badgeFeatured {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badgeStandard {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.statusCancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.viewBtn {
+    background: #f3f4f6;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #374151;
+    transition: var(--transition);
+}
+
+.viewBtn:hover {
+    background: #e5e7eb;
+}
+
+.blogIcon {
+    color: #8b5cf6;
+}
+
+.subCatTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tag {
+    background: #f3f4f6;
+    color: #4b5563;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.nameBlock strong {
+    display: block;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.nameBlock p {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.loading,
+.error,
+.empty {
+    padding: 3rem;
+    text-align: center;
+    color: #6b7280;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    grid-column: span 100;
+}
+
+.error {
+    color: #ef4444;
+}
+
+/* Dashboard UI Improvements */
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.refreshBtn {
+    background: #f3f4f6;
+    color: #4b5563;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.refreshBtn:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loadingWrapper {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: #6b7280;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f4f6;
+    border-top: 3px solid var(--accent, #10b981);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.errorCard {
+    background: #fef2f2;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #fee2e2;
+    text-align: center;
+    max-width: 400px;
+    margin: 2rem auto;
+}
+
+.errorCard h3 {
+    color: #ef4444;
+    margin-bottom: 0.5rem;
+}
+
+.retryBtn {
+    margin-top: 1rem;
+    background: #ef4444;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline: auto;
+    border: none;
+    cursor: pointer;
+}
+
+.statusBadge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.statusPending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.statusConfirmed {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.statusShipped {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.statusDelivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.statusDone {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.statusCancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.actionGroup {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.statusActionBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.confirmBtn {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.confirmBtn:hover {
+    background: #a7f3d0;
+}
+
+.cancelBtn {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.cancelBtn:hover {
+    background: #fecaca;
+}
+
+.packageBtn {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.packageBtn:hover {
+    background: #bfdbfe;
+}
+
+.deliverBtn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.deliverBtn:hover {
+    background: #fde68a;
+}
+
+.doneBtn {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.doneBtn:hover {
+    background: #e5e7eb;
+}
+
+.updatingText {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.noAction {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.headerStats {
+    font-size: 0.9rem;
+    color: #6b7280;
+    background: #f3f4f6;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+}
+
+.emptyTable {
+    padding: 3rem !important;
+    text-align: center;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.statCard {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
